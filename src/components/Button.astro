@@ -1,5 +1,16 @@
 ---
+interface Props {
+    buttonTitle?: string;
+    buttonLink?: string
+};
+
+const { buttonTitle = 'text', buttonLink = '/'} = Astro.props;
 ---
-<button class="text-[14px]/[20px] outline-[2px] px-[40px] py-[15px]">
-    text
+<button class="outline-2">
+    <a 
+        href={buttonLink}
+        class="px-8 py-2"
+    >
+        {buttonTitle}
+    </a>
 </button>

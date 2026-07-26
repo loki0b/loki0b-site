@@ -1,0 +1,16 @@
+---
+import ButtonComponent from '@components/Button.astro';
+import type { Button } from '@customTypes/Button';
+
+const buttons: Button[] = [{title: '/', link: '/'}, {title: 'whoami', link: '/whoami'}, {title: 'blog', link: '/blog'}];
+---
+<nav class="flex gap-8 justify-self-end flex-wrap">
+    {
+        buttons.map((button: Button) => (
+            <ButtonComponent
+                buttonTitle={button.title}
+                buttonLink={button.link}
+            />
+        ))
+    }
+</nav>

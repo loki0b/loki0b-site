@@ -6,10 +6,10 @@ interface Props {
 
 const { buttonTitle = 'text', buttonLink = '/'} = Astro.props;
 ---
-<button class="outline-2">
+<button class="outline-2 outline-white">
     <a 
         href={buttonLink}
-        class="px-8 py-2"
+        class="px-8 text-white"
     >
         {buttonTitle}
     </a>

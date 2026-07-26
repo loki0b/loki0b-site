@@ -1,0 +1,31 @@
+name: Deploy to Github Pages
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: unbuntu-latest
+    steps:
+      - name: Checkout
+      - uses: actions/checkout@v4
+      
+      - name: Build
+      - uses: withastro/action@v3
+
+  deploy:
+    needs: build
+    runs-on: unbuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ stes.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploys-pages@v4
